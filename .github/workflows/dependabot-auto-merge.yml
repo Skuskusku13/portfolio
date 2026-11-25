@@ -7,7 +7,15 @@ name: Dependabot auto-merge
 #
 # Prérequis côté dépôt, sinon gh fusionnerait avant la CI ou échouerait :
 #   - Settings → General → Pull Requests → « Allow auto-merge » coché ;
-#   - protection de main avec les checks obligatoires listés ci-dessus.
+#   - protection de main avec les checks obligatoires listés ci-dessus ;
+#   - secret Dependabot RELEASE_PLEASE_TOKEN (Settings → Secrets → Dependabot), même PAT
+#     que le secret Actions du même nom : un workflow lancé par une PR Dependabot ne voit
+#     que les secrets Dependabot.
+#
+# L'auto-merge est activé avec ce PAT et non avec GITHUB_TOKEN : un merge effectué par le
+# token automatique est un push de github-actions[bot], qui ne déclenche aucun workflow
+# (ni CI ni Release Please sur main). Avec le PAT, le merge est un push de l'utilisateur
+# et la chaîne de release suit.
 on:
   pull_request:
 
@@ -45,4 +53,4 @@ jobs:
         run: gh pr merge --auto --merge "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
