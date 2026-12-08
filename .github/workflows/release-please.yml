@@ -14,6 +14,8 @@ name: Release Please
 on:
   push:
     branches: [main]
+  # Filet de sécurité : relancer à la main si un push sur main n'a pas déclenché le workflow.
+  workflow_dispatch:
 
 # Une exécution à la fois, sans annulation : deux pushs rapprochés se mettent en file.
 concurrency:
