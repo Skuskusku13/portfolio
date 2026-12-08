@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.2](https://github.com/Skuskusku13/portfolio/compare/v1.0.1...v1.0.2) (2026-12-08)
+
+
+### Corrections
+
+* **deps:** bump lucide-react from 1.75.0 to 1.78.0 ([7435882](https://github.com/Skuskusku13/portfolio/commit/7435882d7f283186e3b0138271e830b59832b89b))
+* **deps:** bump lucide-react from 1.75.0 to 1.78.0 ([1c25dbd](https://github.com/Skuskusku13/portfolio/commit/1c25dbdc1f189ea57d83ab6a20306b90f0e8d063))
+* **deps:** bump lucide-react from 1.78.0 to 1.84.0 ([3df9752](https://github.com/Skuskusku13/portfolio/commit/3df97525a6a81e88c2a9b863aaa1c14bee0434c1))
+* **deps:** bump lucide-react from 1.78.0 to 1.84.0 ([7714fb0](https://github.com/Skuskusku13/portfolio/commit/7714fb0a2c5ed84c01810dc802cc6711e7d08e3b))
+* **deps:** bump lucide-react from 1.84.0 to 1.85.0 ([1db0b2b](https://github.com/Skuskusku13/portfolio/commit/1db0b2b4c2aa50a262688cc5c5db6b1b54bcba67))
+* **deps:** bump lucide-react from 1.84.0 to 1.85.0 ([2e2b9f8](https://github.com/Skuskusku13/portfolio/commit/2e2b9f8683eccdbcf598c598572ab02d1c8c34d1))
+
 ## [1.0.1](https://github.com/Skuskusku13/portfolio/compare/v1.0.0...v1.0.1) (2026-11-25)
 
 
