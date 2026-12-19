@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.4](https://github.com/Skuskusku13/portfolio/compare/v1.0.3...v1.0.4) (2026-12-19)
+
+
+### Corrections
+
+* **docker:** corriger les CVE busybox et Node bloquant la publication de l'image ([df365cd](https://github.com/Skuskusku13/portfolio/commit/df365cd06c7f61d395ed9fa5bdf7154ac4b93578))
+* **docker:** corriger les CVE busybox et Node bloquant la publication de l'image ([7c687d7](https://github.com/Skuskusku13/portfolio/commit/7c687d79715c317f624e089243d71e8a2f8f625a))
+
 ## [1.0.3](https://github.com/Skuskusku13/portfolio/compare/v1.0.2...v1.0.3) (2026-12-14)
 
 
