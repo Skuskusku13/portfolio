@@ -58,7 +58,7 @@ jobs:
         id: rev
         run: echo "short=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_OUTPUT"
 
-      # Le serveur est un Raspberry Pi (arm64) : QEMU émule l'étape finale Apache (apk upgrade),
+      # Le serveur est un Raspberry Pi (arm64) : QEMU émule l'étape finale Apache (apt-get upgrade),
       # l'étape de compilation Node reste native grâce à --platform=$BUILDPLATFORM du Dockerfile.
       - name: QEMU (arm64)
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0

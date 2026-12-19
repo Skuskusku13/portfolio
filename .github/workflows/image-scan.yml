@@ -1,0 +1,103 @@
+name: Scan de l'image
+
+# Construit l'image de production (linux/arm64) et la scanne avec Trivy, sans rien publier,
+# sur les PR qui touchent à l'image (Dockerfile, conf Apache, PR Dependabot Docker).
+# Même politique qu'image.yml : un CVE CRITICAL/HIGH corrigeable fait échouer le check,
+# avant le merge et non plus au moment de la release.
+# Filtre `paths` possible ici : ce check n'est pas exigé par la protection de main.
+on:
+  pull_request:
+    paths:
+      - ".docker/**"
+      - ".dockerignore"
+      - ".github/workflows/image-scan.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: image-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: portfolio-scan
+  # Même version que dans image.yml, à bumper ensemble.
+  TRIVY_VERSION: v0.70.0
+
+jobs:
+  scan:
+    name: Construire et scanner l'image (arm64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: QEMU (arm64)
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          platforms: linux/arm64
+
+      - name: Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      # Cache GHA en lecture seule : une PR ne doit pas remplir le cache utilisé par les releases.
+      - name: Construire l'image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: .docker/Dockerfile
+          platforms: linux/arm64
+          load: true
+          tags: ${{ env.IMAGE }}:pr
+          cache-from: type=gha
+          provenance: false
+          sbom: false
+
+      # Voir image.yml : binaire téléchargé par gh et vérifié par somme SHA-256.
+      - name: Installer Trivy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v="${TRIVY_VERSION#v}"
+          work="$RUNNER_TEMP/trivy" && mkdir -p "$work" && cd "$work"
+          gh release download "$TRIVY_VERSION" --repo aquasecurity/trivy \
+            --pattern "trivy_${v}_Linux-64bit.tar.gz" --pattern "trivy_${v}_checksums.txt"
+          sha256sum --check --ignore-missing "trivy_${v}_checksums.txt"
+          tar -xzf "trivy_${v}_Linux-64bit.tar.gz" trivy
+          mkdir -p "$HOME/.local/bin" && install -m 0755 trivy "$HOME/.local/bin/trivy"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/trivy" --version
+
+      - name: Scanner l'image avec Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: ${{ env.IMAGE }}:pr
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'
+          skip-setup-trivy: true
+          cache: 'true'
+        env:
+          TRIVY_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-db,ghcr.io/aquasecurity/trivy-db
+          TRIVY_JAVA_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-java-db,ghcr.io/aquasecurity/trivy-java-db
+
+      # La sonde de santé du Dockerfile doit passer : le conteneur démarre et répond 200.
+      - name: Démarrer le conteneur et attendre healthy
+        run: |
+          set -euo pipefail
+          docker run -d --name smoke --platform linux/arm64 "$IMAGE:pr"
+          for i in $(seq 1 30); do
+            s=$(docker inspect -f '{{.State.Health.Status}}' smoke)
+            echo "santé : $s"
+            [ "$s" = healthy ] && exit 0
+            [ "$s" = unhealthy ] && break
+            sleep 3
+          done
+          docker logs smoke
+          exit 1

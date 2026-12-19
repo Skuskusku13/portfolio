@@ -14,7 +14,7 @@ statique, sans suivi ni cookie.
 | Icônes | [Lucide React](https://lucide.dev/) |
 | Tests | [Vitest 5](https://vitest.dev/) + [React Testing Library](https://testing-library.com/) sous jsdom, couverture V8 |
 | Qualité | ESLint 10 (flat config, typescript-eslint, react-hooks, react-refresh) |
-| Service | Apache `httpd:2.4-alpine` dans une image Docker multi-stage, derrière nginx-proxy et Cloudflare |
+| Service | Apache `httpd:2.4` (Debian) dans une image Docker multi-stage, derrière nginx-proxy et Cloudflare |
 
 Node 26 (`.nvmrc`, `engines.node >= 26`), npm.
 
@@ -138,7 +138,7 @@ PORTFOLIO_TAG=1.0.0 make deploy   # pull de l'image GHCR puis up -d (latest si P
 Build local de secours, sans passer par GHCR :
 
 ```bash
-make build   # image multi-stage node:26-alpine → httpd:2.4-alpine (digests épinglés)
+make build   # image multi-stage node:26-alpine → httpd:2.4 (Debian) (digests épinglés)
 make up      # compose derrière le réseau nginx-proxy
 ```
 

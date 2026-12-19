@@ -108,8 +108,8 @@ Toute variable préfixée `VITE_*` est inlinée dans le bundle public : n'y mett
 
 - `npm run build` = `tsc -b` puis `vite build` ; un seul chunk JS (~87 ko gzip), une feuille
   CSS, polices auto-hébergées (`public/fonts`, `font-display: swap`, Bricolage préchargée).
-- Dockerfile multi-stage : `node:26-alpine` (build) → `httpd:2.4-alpine` (service), images
-  épinglées par digest, `apk upgrade`, `HEALTHCHECK`, seul `dist/` est copié.
+- Dockerfile multi-stage : `node:26-alpine` (build) → `httpd:2.4` Debian (service), images
+  épinglées par digest, `apt-get upgrade`, `HEALTHCHECK`, seul `dist/` est copié.
 - Apache (`.docker/000-default.conf`) : CSP stricte (`script-src 'self'` + hash du script de
   thème, `style-src 'self'`, `connect-src` limité à l'API de contact), COOP/COEP/CORP, nosniff,
   Permissions-Policy, Referrer-Policy, `ErrorDocument 404 /404.html` (pas de soft-404), cache

@@ -36,10 +36,16 @@ RUN npm run build
 RUN grep -rqF -- "$VITE_MAILER_URL" dist/assets/ || { echo "ERREUR : VITE_MAILER_URL absente du bundle" >&2; exit 1; }
 
 # Étape 2 : Servir avec Apache (IMAGE FINALE DE PRODUCTION)
-FROM httpd:2.4-alpine@sha256:5f1037c652aeef1cba075073b478cccb3427c3926acf939f838f3eba33425b34
+# Base Debian (httpd:2.4, trixie) et non Alpine : en décembre 2026, les dépôts Alpine aarch64
+# (3.24, 3.25 et edge) sont restés plusieurs jours sans les correctifs busybox déjà publiés
+# pour x86_64 (CVE-2026-124747), ce qui bloquait la publication de l'image arm64 au scan Trivy.
+# Debian publie ses correctifs de sécurité arm64 en même temps que x86_64 et n'embarque pas busybox.
+FROM httpd:2.4@sha256:717a057a455649a2f2717013aeb9e20afbf89fb4e588d3b5cd63aa2c8f7e6f3f
 
-# Correctifs de sécurité Alpine publiés depuis la construction de l'image de base
-RUN apk upgrade --no-cache
+# Correctifs de sécurité Debian publiés depuis la construction de l'image de base
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /usr/local/apache2/htdocs/
 
@@ -54,7 +60,9 @@ RUN echo "Include /usr/local/apache2/conf/extra/000-default.conf" >> /usr/local/
 # Copier UNIQUEMENT les fichiers buildés (production)
 COPY --from=builder /app/dist /usr/local/apache2/htdocs/
 
-# Sonde de santé (wget de BusyBox) : état healthy visible dans docker ps, exploitable par
-# compose (depends_on: condition: service_healthy) ou un auto-heal. Pas de port externe requis.
+# Sonde de santé : état healthy visible dans docker ps, exploitable par compose
+# (depends_on: condition: service_healthy) ou un auto-heal. Pas de port externe requis.
+# L'image Debian n'a ni wget ni curl : requête HTTP via /dev/tcp de bash, sans paquet ajouté
+# (chaque paquet en plus est une surface d'attaque et des CVE à suivre).
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD wget -qO- http://127.0.0.1/ > /dev/null || exit 1
+    CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/80 && printf 'GET / HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && head -n1 <&3 | grep -q ' 200 '"]
