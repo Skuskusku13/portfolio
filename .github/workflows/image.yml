@@ -175,20 +175,20 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # Déploiement sur le Pi : signal au dépôt privé homelab-deploy, dont le runner
-      # self-hosted tire l'image et relance le conteneur. Seulement pour une vraie release :
-      # pour déployer ou revenir en arrière à la main, lancer le workflow Deploy de
-      # homelab-deploy. HOMELAB_DEPLOY_TOKEN : PAT fine-grained limité à homelab-deploy,
-      # permission Contents en écriture (exigée par l'API des dispatches).
-      - name: Déclencher le déploiement sur le Pi
+      # Déploiement sur le NAS : signal « app-release » au dépôt privé nas-homelab, qui
+      # vérifie la demande, met à jour le tag dans docker/portfolio/compose.yml et déploie.
+      # Seulement pour une vraie release (une reconstruction manuelle ne redéploie pas).
+      # NAS_HOMELAB_DISPATCH_TOKEN : PAT fine-grained limité à nas-homelab, permission
+      # Contents en écriture (exigée par l'API des dispatches).
+      - name: Déclencher le déploiement sur le NAS
         if: github.event_name == 'release'
         env:
-          GH_TOKEN: ${{ secrets.HOMELAB_DEPLOY_TOKEN }}
+          GH_TOKEN: ${{ secrets.NAS_HOMELAB_DISPATCH_TOKEN }}
         run: |
           set -euo pipefail
           version="${TAG#v}"
-          gh api repos/Skuskusku13/homelab-deploy/dispatches \
-            -f event_type=deploy \
-            -f "client_payload[service]=portfolio" \
+          gh api repos/Skuskusku13/nas-homelab/dispatches \
+            -f event_type=app-release \
+            -f "client_payload[app]=portfolio" \
             -f "client_payload[tag]=$version"
-          echo "Déploiement de $version demandé à homelab-deploy" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Déploiement de portfolio $version demandé à nas-homelab" | tee -a "$GITHUB_STEP_SUMMARY"

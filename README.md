@@ -125,9 +125,9 @@ la scanne avec Trivy et la publie sur `ghcr.io/skuskusku13/portfolio` (tags `X.Y
 doit être connecté au registre (`docker login ghcr.io`, jeton en lecture seule sur les paquets)
 avant de tirer l'image.
 
-Le workflow signale ensuite la version au dépôt privé `homelab-deploy`, dont le runner
-self-hosted sur le serveur tire l'image et relance le conteneur. Déploiement à la main ou
-retour arrière : workflow « Deploy » de `homelab-deploy`, service `portfolio`, tag voulu.
+Le workflow signale ensuite la version au dépôt privé `nas-homelab` (`repository_dispatch`
+`app-release`), qui met à jour le tag de `docker/portfolio/compose.yml` et déploie sur le NAS.
+Retour arrière : PR dans `nas-homelab` qui remet l'ancien tag.
 
 Sur le serveur, en secours (registre déjà connecté) :
 
