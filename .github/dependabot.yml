@@ -16,7 +16,7 @@ updates:
     directory: /
     schedule:
       interval: cron
-      cronjob: "0 6 * * 1,4"   # lundi et jeudi, 6h
+      cronjob: "0 7 * * 1,4"   # lundi et jeudi, 7h
       timezone: Europe/Paris
     open-pull-requests-limit: 5
     commit-message:
@@ -42,7 +42,7 @@ updates:
     directory: /.docker
     schedule:
       interval: cron
-      cronjob: "0 6 * * 1,4"   # lundi et jeudi, 6h
+      cronjob: "0 7 * * 1,4"   # lundi et jeudi, 7h
       timezone: Europe/Paris
     commit-message:
       prefix: "fix(docker)"
@@ -57,7 +57,7 @@ updates:
     directory: /
     schedule:
       interval: cron
-      cronjob: "0 6 * * 1,4"   # lundi et jeudi, 6h
+      cronjob: "0 7 * * 1,4"   # lundi et jeudi, 7h
       timezone: Europe/Paris
     commit-message:
       prefix: "chore(actions)"
