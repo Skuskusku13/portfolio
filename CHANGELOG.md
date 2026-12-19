@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/Skuskusku13/portfolio/compare/v1.0.6...v1.1.0) (2026-12-19)
+
+
+### Fonctionnalités
+
+* **image:** publier l'image pour linux/amd64 (NAS) en plus de linux/arm64 (Pi) ([864e17b](https://github.com/Skuskusku13/portfolio/commit/864e17bc63523c19ec9ff3a4c7787ba757dd7ef3))
+* **image:** publier l'image pour linux/amd64 (NAS) en plus de linux/arm64 (Pi) ([9073483](https://github.com/Skuskusku13/portfolio/commit/9073483c7f6a3e4f1df2867df7894ad0e6f4cee9))
+
 ## [1.0.6](https://github.com/Skuskusku13/portfolio/compare/v1.0.5...v1.0.6) (2026-12-19)
 
 
