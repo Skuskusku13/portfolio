@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.6](https://github.com/Skuskusku13/portfolio/compare/v1.0.5...v1.0.6) (2026-12-19)
+
+
+### Corrections
+
+* **docker:** passer l'image finale sur Debian pour corriger CVE-2026-124747 ([ad00f81](https://github.com/Skuskusku13/portfolio/commit/ad00f817ce9f8a83b35367f7a10236fb6e40a97e))
+* **docker:** passer l'image finale sur Debian pour corriger CVE-2026-124747 ([d3899ed](https://github.com/Skuskusku13/portfolio/commit/d3899edfceb51b2c3501c74bb057e718214d4334))
+
 ## [1.0.5](https://github.com/Skuskusku13/portfolio/compare/v1.0.4...v1.0.5) (2026-12-19)
 
 
