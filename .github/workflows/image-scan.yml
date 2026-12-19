@@ -1,7 +1,8 @@
 name: Scan de l'image
 
-# Construit l'image de production (linux/arm64) et la scanne avec Trivy, sans rien publier,
-# sur les PR qui touchent à l'image (Dockerfile, conf Apache, PR Dependabot Docker).
+# Construit l'image de production (linux/amd64, native : le NAS) et la scanne avec Trivy,
+# sans rien publier, sur les PR qui touchent à l'image (Dockerfile, conf Apache, PR
+# Dependabot Docker). Le Pi (arm64) partage la même base Debian, scannée en amd64.
 # Même politique qu'image.yml : un CVE CRITICAL/HIGH corrigeable fait échouer le check,
 # avant le merge et non plus au moment de la release.
 # Filtre `paths` possible ici : ce check n'est pas exigé par la protection de main.
@@ -27,7 +28,7 @@ env:
 
 jobs:
   scan:
-    name: Construire et scanner l'image (arm64)
+    name: Construire et scanner l'image (amd64)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -35,11 +36,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - name: QEMU (arm64)
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          platforms: linux/arm64
 
       - name: Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -50,7 +46,7 @@ jobs:
         with:
           context: .
           file: .docker/Dockerfile
-          platforms: linux/arm64
+          platforms: linux/amd64
           load: true
           tags: ${{ env.IMAGE }}:pr
           cache-from: type=gha
@@ -91,7 +87,7 @@ jobs:
       - name: Démarrer le conteneur et attendre healthy
         run: |
           set -euo pipefail
-          docker run -d --name smoke --platform linux/arm64 "$IMAGE:pr"
+          docker run -d --name smoke --platform linux/amd64 "$IMAGE:pr"
           for i in $(seq 1 30); do
             s=$(docker inspect -f '{{.State.Health.Status}}' smoke)
             echo "santé : $s"

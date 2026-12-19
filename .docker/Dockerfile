@@ -2,7 +2,8 @@
 # Images épinglées par digest (supply chain) ; Dependabot (.github/dependabot.yml) propose les mises à jour.
 # --platform=$BUILDPLATFORM : cette étape ne produit que des fichiers statiques, elle tourne
 # donc nativement sur la machine qui construit (amd64 en CI, arm64 sur le Pi) sans émulation ;
-# seule l'image finale est produite pour la plateforme cible (linux/arm64, le serveur).
+# seule l'image finale est produite pour chaque plateforme cible (linux/amd64 pour le NAS,
+# linux/arm64 pour le Raspberry Pi).
 FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS builder
 WORKDIR /app
 
