@@ -4,10 +4,12 @@
 # Les majeures npm et Docker sont ignorées (elles demandent des tests manuels) ; les PR
 # mineures et patchs sont fusionnées automatiquement par workflows/dependabot-auto-merge.yml.
 #
-# Préfixes des commits (lus par release-please) : ce qui change l'artefact livré est un
-# `fix` et déclenche une release de correctif (images de base du Dockerfile, dépendances
-# npm de production qui finissent dans le bundle) ; le reste (outils de dev, actions) est
-# `chore`/`ci`, invisible du CHANGELOG et sans release.
+# Préfixes des commits (Conventional Commits, lus par release-please, voir release-please-config.json) :
+#   fix(deps)      dépendances npm de production (finissent dans le bundle)  -> release de correctif
+#   fix(docker)    images de base du Dockerfile (changent l'image livrée)     -> release de correctif
+#   deps(dev)      dépendances npm de développement (outils de build, tests)  -> pas de release
+#   chore(actions) actions GitHub                                           -> pas de release
+# Seuls feat, fix, perf, revert et les changements cassants (feat!, fix!…) ouvrent une PR de release.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -20,7 +22,7 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "fix(deps)"
-      prefix-development: "chore(deps-dev)"
+      prefix-development: "deps(dev)"
     # Délai de refroidissement : une version fraîchement publiée (et potentiellement compromise)
     # n'est proposée qu'après 7 jours (14 pour une majeure). Les correctifs de sécurité ne sont pas retardés.
     cooldown:
@@ -61,6 +63,6 @@ updates:
       time: "07:00"
       timezone: Europe/Paris
     commit-message:
-      prefix: "ci(actions)"
+      prefix: "chore(actions)"
     cooldown:
       default-days: 7
