@@ -2,9 +2,26 @@ name: OWASP ZAP Baseline
 
 # Scan DAST passif (aucune attaque) sur l'app buildée dans le runner. Rapide,
 # lancé sur chaque PR. Le scan actif complet est dans zap-full-scan.yml.
+#
+# Sur push vers main, ne tourne que si ce qui est servi au navigateur change (filtre `paths`,
+# aucun check n'y est exigé). Sur pull_request, tourne toujours : le check
+# « zap-baseline / OWASP ZAP baseline scan (portfolio) » est exigé par la protection de main
+# et, venant d'un workflow réutilisable, il ne serait jamais rapporté si l'appel était sauté.
 on:
   push:
     branches: [main]
+    paths:
+      - "src/**"
+      - "!src/**/*.test.ts"
+      - "!src/**/*.test.tsx"
+      - "public/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - ".nvmrc"
+      - "vite.config.ts"
+      - "tsconfig*.json"
+      - ".github/workflows/zap-baseline.yml"
   pull_request:
   schedule:
     # Tous les 1er du mois à 8h00 UTC (heure du runner GitHub Actions, pas l'heure locale)
