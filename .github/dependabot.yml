@@ -15,9 +15,8 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-      day: monday
-      time: "07:00"
+      interval: cron
+      cronjob: "0 6 * * 1,4"   # lundi et jeudi, 6h
       timezone: Europe/Paris
     open-pull-requests-limit: 5
     commit-message:
@@ -42,9 +41,8 @@ updates:
   - package-ecosystem: docker
     directory: /.docker
     schedule:
-      interval: weekly
-      day: monday
-      time: "07:00"
+      interval: cron
+      cronjob: "0 6 * * 1,4"   # lundi et jeudi, 6h
       timezone: Europe/Paris
     commit-message:
       prefix: "fix(docker)"
@@ -58,9 +56,8 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
-      time: "07:00"
+      interval: cron
+      cronjob: "0 6 * * 1,4"   # lundi et jeudi, 6h
       timezone: Europe/Paris
     commit-message:
       prefix: "chore(actions)"
