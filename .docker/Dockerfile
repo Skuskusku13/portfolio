@@ -3,7 +3,7 @@
 # --platform=$BUILDPLATFORM : cette étape ne produit que des fichiers statiques, elle tourne
 # donc nativement sur la machine qui construit (amd64 en CI, arm64 sur le Pi) sans émulation ;
 # seule l'image finale est produite pour la plateforme cible (linux/arm64, le serveur).
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS builder
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS builder
 WORKDIR /app
 
 # Copier les fichiers de dépendances
@@ -36,7 +36,7 @@ RUN npm run build
 RUN grep -rqF -- "$VITE_MAILER_URL" dist/assets/ || { echo "ERREUR : VITE_MAILER_URL absente du bundle" >&2; exit 1; }
 
 # Étape 2 : Servir avec Apache (IMAGE FINALE DE PRODUCTION)
-FROM httpd:2.4-alpine@sha256:32bd0639bcc4917ef1fd9363a1d9dd2dd9c498565118b062a10d51e43a5c3a24
+FROM httpd:2.4-alpine@sha256:5f1037c652aeef1cba075073b478cccb3427c3926acf939f838f3eba33425b34
 
 # Correctifs de sécurité Alpine publiés depuis la construction de l'image de base
 RUN apk upgrade --no-cache
