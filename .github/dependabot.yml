@@ -22,11 +22,14 @@ updates:
     commit-message:
       prefix: "fix(deps)"
       prefix-development: "deps(dev)"
-    # Délai de refroidissement : une version fraîchement publiée (et potentiellement compromise)
-    # n'est proposée qu'après 7 jours (14 pour une majeure). Les correctifs de sécurité ne sont pas retardés.
+    # Délai (cooldown, identique sur tous les blocs) : une version fraîchement publiée (et
+    # potentiellement compromise) n'est proposée qu'après 2 j (correctif), 5 j (mineure),
+    # 14 j (majeure), 3 j (non semver). Les correctifs de sécurité ne sont pas retardés.
     cooldown:
-      default-days: 7
+      semver-patch-days: 2   # correctifs : 48 h
+      semver-minor-days: 5
       semver-major-days: 14
+      default-days: 3        # versions non semver
     groups:
       dev-tooling:
         dependency-type: development
@@ -47,7 +50,10 @@ updates:
     commit-message:
       prefix: "fix(docker)"
     cooldown:
-      default-days: 7
+      semver-patch-days: 2   # correctifs : 48 h
+      semver-minor-days: 5
+      semver-major-days: 14
+      default-days: 3        # versions non semver
     # Pas de changement de tag majeur (node:27-alpine…) : Node est fixé par .nvmrc et engines.
     ignore:
       - dependency-name: "*"
@@ -62,4 +68,7 @@ updates:
     commit-message:
       prefix: "chore(actions)"
     cooldown:
-      default-days: 7
+      semver-patch-days: 2   # correctifs : 48 h
+      semver-minor-days: 5
+      semver-major-days: 14
+      default-days: 3        # versions non semver
