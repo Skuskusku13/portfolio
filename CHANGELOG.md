@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/Skuskusku13/portfolio/compare/v1.1.0...v1.1.1) (2026-12-24)
+
+
+### Corrections
+
+* **deps:** bump lucide-react from 1.88.0 to 1.93.0 ([bfcf085](https://github.com/Skuskusku13/portfolio/commit/bfcf085f1756ad89ccc313a16fa4320b15da6fae))
+* **deps:** bump lucide-react from 1.88.0 to 1.93.0 ([05d5a62](https://github.com/Skuskusku13/portfolio/commit/05d5a627bae22fc6221b72f4485090c842696eb0))
+
 ## [1.1.0](https://github.com/Skuskusku13/portfolio/compare/v1.0.6...v1.1.0) (2026-12-19)
 
 
