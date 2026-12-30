@@ -22,9 +22,10 @@ updates:
     commit-message:
       prefix: "fix(deps)"
       prefix-development: "deps(dev)"
-    # Délai (cooldown, identique sur tous les blocs) : une version fraîchement publiée (et
-    # potentiellement compromise) n'est proposée qu'après 2 j (correctif), 5 j (mineure),
-    # 14 j (majeure), 3 j (non semver). Les correctifs de sécurité ne sont pas retardés.
+    # Délai (cooldown) : une version fraîchement publiée (et potentiellement compromise)
+    # n'est proposée qu'après 2 j (correctif), 5 j (mineure), 14 j (majeure). Les blocs
+    # docker et github-actions n'acceptent que default-days (3 j, toute version confondue).
+    # Les correctifs de sécurité ne sont pas retardés.
     cooldown:
       semver-patch-days: 2   # correctifs : 48 h
       semver-minor-days: 5
@@ -50,10 +51,7 @@ updates:
     commit-message:
       prefix: "fix(docker)"
     cooldown:
-      semver-patch-days: 2   # correctifs : 48 h
-      semver-minor-days: 5
-      semver-major-days: 14
-      default-days: 3        # versions non semver
+      default-days: 3   # seul réglage accepté pour cet écosystème (pas de semver-*-days)
     # Pas de changement de tag majeur (node:27-alpine…) : Node est fixé par .nvmrc et engines.
     ignore:
       - dependency-name: "*"
@@ -68,7 +66,4 @@ updates:
     commit-message:
       prefix: "chore(actions)"
     cooldown:
-      semver-patch-days: 2   # correctifs : 48 h
-      semver-minor-days: 5
-      semver-major-days: 14
-      default-days: 3        # versions non semver
+      default-days: 3   # seul réglage accepté pour cet écosystème (pas de semver-*-days)
