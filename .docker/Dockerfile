@@ -41,7 +41,7 @@ RUN grep -rqF -- "$VITE_MAILER_URL" dist/assets/ || { echo "ERREUR : VITE_MAILER
 # (3.24, 3.25 et edge) sont restés plusieurs jours sans les correctifs busybox déjà publiés
 # pour x86_64 (CVE-2026-124747), ce qui bloquait la publication de l'image arm64 au scan Trivy.
 # Debian publie ses correctifs de sécurité arm64 en même temps que x86_64 et n'embarque pas busybox.
-FROM httpd:2.4@sha256:717a057a455649a2f2717013aeb9e20afbf89fb4e588d3b5cd63aa2c8f7e6f3f
+FROM httpd:2.4@sha256:1d8c9f08f254f0c26dd44956602919754ee47cc82290f6ab57ea8b89ee9490fc
 
 # Correctifs de sécurité Debian publiés depuis la construction de l'image de base
 RUN apt-get update \
