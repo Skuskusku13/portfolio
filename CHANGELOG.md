@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.3](https://github.com/Skuskusku13/portfolio/compare/v1.1.2...v1.1.3) (2026-12-30)
+
+
+### Corrections
+
+* **dependabot:** cooldown docker et actions limité à default-days ([b8f815b](https://github.com/Skuskusku13/portfolio/commit/b8f815b9245130917b58b65ae156a42f5a1b2268))
+* **dependabot:** cooldown docker et actions limité à default-days ([0059d66](https://github.com/Skuskusku13/portfolio/commit/0059d66309b319a5b68b52e774d83f8063fbafb4))
+* **deps:** bump lucide-react from 1.94.0 to 1.96.0 ([89c23d4](https://github.com/Skuskusku13/portfolio/commit/89c23d4249494aca59c0d979f6f60ef45ac497e3))
+* **deps:** bump lucide-react from 1.94.0 to 1.96.0 ([943fab5](https://github.com/Skuskusku13/portfolio/commit/943fab514778ef6340f5e83c3dd9fee64f0bb44a))
+* **docker:** bump httpd from `717a057` to `1d8c9f0` in /.docker ([b554e22](https://github.com/Skuskusku13/portfolio/commit/b554e228347f042af8c02e98b135d7e4f0facd2f))
+* **docker:** bump httpd from `717a057` to `1d8c9f0` in /.docker ([99a4012](https://github.com/Skuskusku13/portfolio/commit/99a40129a7418b6ab941e578cc73c179b083998c))
+
 ## [1.1.2](https://github.com/Skuskusku13/portfolio/compare/v1.1.1...v1.1.2) (2026-12-28)
 
 
